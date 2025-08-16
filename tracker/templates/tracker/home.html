@@ -1,0 +1,59 @@
+<!-- tracker/templates/tracker/home.html -->
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Anime Collection</h2>
+    <a href="{% url 'add_anime' %}" class="btn btn-anime">+ Add Anime</a>
+</div>
+
+{% if anime_list %}
+    <div class="row">
+        {% for anime in anime_list %}
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card anime-card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ anime.title }}</h5>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Status: 
+                            <span class="badge 
+                                {% if anime.status == 'completed' %}bg-success
+                                {% elif anime.status == 'watching' %}bg-primary
+                                {% elif anime.status == 'to_watch' %}bg-warning
+                                {% else %}bg-secondary
+                                {% endif %}">
+                                {{ anime.get_status_display }}
+                            </span>
+                        </small>
+                    </p>
+                    {% if anime.description %}
+                        <p class="card-text">{{ anime.description|truncatewords:15 }}</p>
+                    {% endif %}
+                    <p class="card-text">
+                        <small class="text-muted">
+                            Episodes: {{ anime.episodes }}
+                            {% if anime.rating %} | Rating: {{ anime.rating }}/10{% endif %}
+                        </small>
+                    </p>
+                    <div class="mt-auto">
+                        <a href="{% url 'edit_anime' anime.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <form method="post" action="{% url 'delete_anime' anime.id %}" class="d-inline" 
+                              onsubmit="return confirm('Are you sure you want to delete this anime?')">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center">
+        <h4>No anime in your collection yet!</h4>
+        <p>Start by adding your first anime to track.</p>
+        <a href="{% url 'add_anime' %}" class="btn btn-anime">Add Your First Anime</a>
+    </div>
+{% endif %}
+{% endblock %}

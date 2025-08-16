@@ -1,0 +1,32 @@
+<!-- tracker/templates/tracker/welcome.html -->
+{% extends 'tracker/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4">Welcome to AniTrack! 🎌</h1>
+        <p class="lead mb-4">Your personal anime tracking companion. Keep track of what you want to watch, what you're currently watching, and what you've completed!</p>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">New User?</h5>
+                        <p class="card-text">Create an account to start tracking your anime journey!</p>
+                        <a href="{% url 'register' %}" class="btn btn-anime">Register Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">Already Have an Account?</h5>
+                        <p class="card-text">Sign in to access your anime collection!</p>
+                        <a href="{% url 'login' %}" class="btn btn-outline-secondary">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
